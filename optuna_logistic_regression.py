@@ -79,8 +79,8 @@ def objective(trial):
         mlflow.log_params(params)
         mlflow.log_metrics(metrics)
         mlflow.set_tags({"model_type": MODEL_NAME, "trial_number": trial.number})
-        # mlflow.sklearn.log_model(model, name="model", input_example=X_train.head(3))
-        # log_plots(model, X_val, y_val, f"trial {trial.number}")
+        mlflow.sklearn.log_model(model, name="model", input_example=X_train.head(3))
+        log_plots(model, X_val, y_val, f"trial {trial.number}")
 
     return metrics["f1"]
 
