@@ -15,7 +15,7 @@ from sklearn.metrics import (accuracy_score, precision_score, recall_score, f1_s
 from data_prep import prepare_data, RANDOM_STATE
 
 MODEL_NAME = "LogisticRegression"
-N_TRIALS = 3
+N_TRIALS = 30
 
 mlflow.set_tracking_uri(uri="http://127.0.0.1:5000")      
 mlflow.set_experiment("Telco_Customer_Churn_Optuna")
@@ -94,16 +94,16 @@ if __name__ == "__main__":
         )
         study.optimize(objective, n_trials=N_TRIALS)
 
-       # mlflow.set_tags({"model_type": MODEL_NAME, "optuna_study": study.study_name})
-        #mlflow.log_params({f"best_{k}": v for k, v in study.best_params.items()})
-        #mlflow.log_metrics({"best_f1": study.best_value,
-         #                   "best_trial_number": study.best_trial.number})
+        mlflow.set_tags({"model_type": MODEL_NAME, "optuna_study": study.study_name})
+        mlflow.log_params({f"best_{k}": v for k, v in study.best_params.items()})
+        mlflow.log_metrics({"best_f1": study.best_value,
+                            "best_trial_number": study.best_trial.number})
 
-       # best_so_far = 0
-        #for t in study.trials:
-         #   best_so_far = max(best_so_far, t.value)
-          #  mlflow.log_metric("trial_f1", t.value, step=t.number)
-           # mlflow.log_metric("best_f1_so_far", best_so_far, step=t.number)
+        best_so_far = 0
+        for t in study.trials:
+            best_so_far = max(best_so_far, t.value)
+            mlflow.log_metric("trial_f1", t.value, step=t.number)
+            mlflow.log_metric("best_f1_so_far", best_so_far, step=t.number)
 
         print("\n===== Résultat de l'étude", study.study_name, "=====")
         print("Meilleur trial :", study.best_trial.number)
