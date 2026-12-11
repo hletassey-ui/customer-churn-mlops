@@ -1,0 +1,6 @@
+mlflow==3.18.1
+optuna==5.1.0
+scikit-learn==1.10.0
+pandas
+matplotlib
+jupyter
